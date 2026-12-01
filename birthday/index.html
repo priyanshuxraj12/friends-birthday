@@ -35,6 +35,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       padding: 48px 20px 60px;
       text-align: center;
       overflow-x: hidden;
@@ -122,15 +123,247 @@
       z-index: 999;
     }
 
-    /* Main Content Container */
+    /* ==========================================================
+       FIRST SCREEN: GIFT SURPRISE SCREEN
+       ========================================================== */
+    .gift-screen {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(157, 78, 221, 0.14));
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.72),
+        0 0 40px rgba(215, 184, 255, 0.25),
+        inset 0 0 22px rgba(255, 215, 0, 0.12);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-screen.hidden-screen {
+      opacity: 0;
+      transform: scale(0.92) translateY(-20px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .mystery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 179, 217, 0.5);
+      color: var(--pastel-pink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .gift-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(1.55rem, 4.2vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 28px;
+      background: linear-gradient(120deg, #fff5d6 0%, #ffd700 40%, #ffb3d9 80%, #ffe680 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s linear infinite;
+    }
+
+    /* Gift Showcase Stage with Surrounding Gifts & Stars */
+    .gift-stage {
+      position: relative;
+      width: 290px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .side-gift {
+      position: absolute;
+      user-select: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      animation: gentleSideBob 3.2s ease-in-out infinite alternate;
+    }
+
+    .side-gift.g1 { top: 14px; left: 10px; font-size: 2.3rem; animation-delay: 0s; }
+    .side-gift.g2 { top: 20px; right: 12px; font-size: 2.1rem; animation-delay: -0.7s; }
+    .side-gift.g3 { bottom: 22px; left: 4px; font-size: 2.4rem; animation-delay: -1.3s; }
+    .side-gift.g4 { bottom: 18px; right: 6px; font-size: 2.2rem; animation-delay: -1.9s; }
+    .side-gift.g5 { top: -8px; left: 50%; transform: translateX(-50%); font-size: 1.55rem; animation-delay: -0.4s; }
+    .side-gift.g6 { bottom: -6px; left: 50%; transform: translateX(-50%); font-size: 1.45rem; animation-delay: -1.1s; }
+
+    @keyframes gentleSideBob {
+      0% { transform: translateY(0) rotate(-6deg) scale(0.95); }
+      100% { transform: translateY(-10px) rotate(7deg) scale(1.06); }
+    }
+
+    /* Main 3D Wrapped Gift Box */
+    .gift-box-3d {
+      position: relative;
+      width: 126px;
+      height: 118px;
+      z-index: 4;
+      cursor: pointer;
+      animation: giftFloat3D 3.4s ease-in-out infinite;
+      filter: drop-shadow(0 16px 32px rgba(255, 215, 0, 0.35));
+      transition: transform 0.3s ease;
+    }
+
+    .gift-box-3d:hover {
+      transform: scale(1.07);
+    }
+
+    @keyframes giftFloat3D {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 138px;
+      height: 30px;
+      left: -6px;
+      background: linear-gradient(135deg, #ff3b7f 0%, #c9184a 60%, #800f2f 100%);
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 215, 0, 0.75);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      z-index: 3;
+    }
+
+    .gift-lid-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe680 0%, #ffd700 50%, #d49b00 100%);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66px;
+      height: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bow-loop {
+      width: 30px;
+      height: 22px;
+      border: 5px solid #ffd700;
+      border-radius: 50% 50% 0 50%;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.75);
+      background: rgba(255, 215, 0, 0.15);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 0;
+    }
+
+    .gift-body {
+      position: relative;
+      width: 126px;
+      height: 92px;
+      background: linear-gradient(145deg, #9d4edd 0%, #5a189a 55%, #240046 100%);
+      border-radius: 0 0 14px 14px;
+      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      border-top: none;
+      box-shadow: inset -12px 0 20px rgba(0, 0, 0, 0.45), inset 10px 0 18px rgba(255, 179, 217, 0.25);
+      z-index: 2;
+    }
+
+    .gift-body-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffd700 0%, #ffaa2b 65%, #c47f00 100%);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+    }
+
+    /* Glowing SURPRISE Button */
+    .surprise-btn {
+      position: relative;
+      background: linear-gradient(135deg, #ffd700 0%, #ff8fab 50%, #9d4edd 100%);
+      background-size: 200% auto;
+      color: #140829;
+      border: 2px solid #fff5d6;
+      padding: 15px 46px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 28px rgba(255, 215, 0, 0.45),
+        0 0 28px rgba(255, 143, 171, 0.6);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-position 0.5s ease;
+      animation: surprisePulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes surprisePulse {
+      0%, 100% {
+        box-shadow: 0 10px 28px rgba(255, 215, 0, 0.45), 0 0 24px rgba(255, 143, 171, 0.5);
+      }
+      50% {
+        box-shadow: 0 12px 36px rgba(255, 215, 0, 0.78), 0 0 40px rgba(215, 184, 255, 0.85);
+      }
+    }
+
+    .surprise-btn:hover {
+      background-position: right center;
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .surprise-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ==========================================================
+       SECOND SCREEN: BIRTHDAY CELEBRATION SCREEN
+       ========================================================== */
     .main-wrapper {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 1050px;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .main-wrapper.active-screen {
+      display: flex;
+      opacity: 1;
     }
 
     /* Subtitle Badge */
@@ -453,6 +686,20 @@
         padding: 32px 14px 48px;
       }
 
+      .gift-screen {
+        padding: 28px 16px;
+      }
+
+      .gift-stage {
+        width: 255px;
+        height: 225px;
+      }
+
+      .surprise-btn {
+        padding: 14px 36px;
+        font-size: 1.05rem;
+      }
+
       .photo-card {
         padding: 10px;
         border-radius: 20px;
@@ -494,7 +741,38 @@
   <!-- Confetti Burst Canvas -->
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <div class="main-wrapper">
+  <!-- FIRST SCREEN: Gift Surprise Screen -->
+  <section class="gift-screen" id="giftScreen" aria-label="Gift Surprise">
+    <div class="mystery-badge">✨ Something Special Awaits ✨</div>
+    <h2 class="gift-title">A Birthday Gift For Zuhair</h2>
+
+    <div class="gift-stage">
+      <span class="side-gift g1">🎁</span>
+      <span class="side-gift g2">🎀</span>
+      <span class="side-gift g3">🎉</span>
+      <span class="side-gift g4">💝</span>
+      <span class="side-gift g5">✨</span>
+      <span class="side-gift g6">⭐</span>
+
+      <div class="gift-box-3d" id="giftBox3d" role="button" tabindex="0" aria-label="Open Surprise Gift">
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span class="bow-loop"></span>
+            <span class="bow-loop right"></span>
+          </div>
+          <div class="gift-lid-ribbon"></div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-body-ribbon"></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="surprise-btn" id="surpriseBtn" type="button">SURPRISE</button>
+  </section>
+
+  <!-- SECOND SCREEN: Birthday Celebration Screen -->
+  <div class="main-wrapper" id="birthdayScreen">
     <div class="celebration-tag">✨ Special Celebration ✨</div>
 
     <!-- Top Heading -->
@@ -531,13 +809,18 @@
     </div>
   </div>
 
-  <!-- Background Audio 1 (Loops while window is open) -->
-  <audio id="bgAudio1" src="audio1.mp3" loop autoplay></audio>
+  <!-- Background Audio 1 (Loops while window is open after clicking SURPRISE) -->
+  <audio id="bgAudio1" src="audio1.mp3" loop></audio>
 
   <!-- Hidden Audio 2 (No controls shown on screen, plays for 7 seconds after popup) -->
   <audio id="popupAudio2" src="audio2.mp3"></audio>
 
   <script>
+    const giftScreen = document.getElementById('giftScreen');
+    const birthdayScreen = document.getElementById('birthdayScreen');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const giftBox3d = document.getElementById('giftBox3d');
+
     const bgAudio1 = document.getElementById('bgAudio1');
     const popupAudio2 = document.getElementById('popupAudio2');
     const partyBtn = document.getElementById('partyBtn');
@@ -547,17 +830,27 @@
     let audio2StopTimer = null;
     let audio2DelayTimer = null;
 
-    // Attempt to play Audio 1 immediately when window loads.
-    // Note: Modern browsers block autoplay with sound until the user clicks anywhere on the page.
-    window.addEventListener('load', () => {
-      bgAudio1.play().catch(() => {
-        // Fallback: start Audio 1 on the user's very first interaction with the page
-        const startAudio1 = () => {
-          bgAudio1.play();
-          document.removeEventListener('click', startAudio1);
-        };
-        document.addEventListener('click', startAudio1);
-      });
+    // Reveal Birthday Screen & start Audio 1 when SURPRISE is clicked
+    function openBirthdaySurprise() {
+      bgAudio1.play().catch(() => {});
+
+      giftScreen.classList.add('hidden-screen');
+      birthdayScreen.classList.add('active-screen');
+
+      if (typeof launchConfettiBurst === 'function') {
+        setTimeout(() => {
+          launchConfettiBurst();
+        }, 150);
+      }
+    }
+
+    surpriseBtn.addEventListener('click', openBirthdaySurprise);
+    giftBox3d.addEventListener('click', openBirthdaySurprise);
+    giftBox3d.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBirthdaySurprise();
+      }
     });
 
     // Party button click handler
@@ -702,13 +995,6 @@
           animationFrameId = null;
         }
       }
-
-      // Automatic initial celebration burst shortly after page opens
-      window.addEventListener('load', () => {
-        setTimeout(() => {
-          launchConfettiBurst();
-        }, 450);
-      });
     })();
   </script>
 
