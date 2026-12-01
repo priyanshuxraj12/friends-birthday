@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Chocolatey Boy Zuhair</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2c1608 0%, #5c2c16 50%, #1f0e05 100%);
+      color: #fff8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+      color: #ffd180;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1000px;
+      margin-bottom: 40px;
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid #d4a373;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.03);
+    }
+
+    .photo-card img {
+      width: 280px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .party-section {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 25px 35px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 209, 128, 0.3);
+      margin-top: 10px;
+    }
+
+    .party-section p {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .party-btn {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 18px rgba(255, 0, 0, 0.4);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .party-btn:hover {
+      background-color: #cc0000;
+      transform: translateY(-2px);
+    }
+
+    .party-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Custom Popup Styling */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background: #fff8f0;
+      color: #2c1608;
+      padding: 35px 45px;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      border: 3px solid #d4a373;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .popup-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+      color: #b30000;
+    }
+
+    .close-popup {
+      background: #2c1608;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Heading -->
+  <h1>happy birthday chocolatey boy zuhair</h1>
+
+  <!-- Photos Section -->
+  <div class="photo-gallery">
+    <!-- Attached Photo -->
+    <div class="photo-card">
+      <img src="zuhair.jpeg" alt="Zuhair Photo 1" />
+    </div>
+
+    <!-- Add more photos below if needed by copying this block -->
+    <!--
+    <div class="photo-card">
+      <img src="photo2.jpg" alt="Zuhair Photo 2" />
+    </div>
+    -->
+  </div>
+
+  <!-- Party Button Section -->
+  <div class="party-section">
+    <p>if you want party click here</p>
+    <button class="party-btn" id="partyBtn">party</button>
+  </div>
+
+  <!-- Custom Popup Modal -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
+      <h2>apne paiso ka khao babu</h2>
+      <button class="close-popup" id="closePopup">OK</button>
+    </div>
+  </div>
+
+  <!-- Background Audio 1 (Loops while window is open) -->
+  <!-- Replace the src path below with your actual Audio 1 file -->
+  <audio id="bgAudio1" src="audio1.mp3" loop autoplay></audio>
+
+  <!-- Hidden Audio 2 (No controls shown on screen, plays for 7 seconds after popup) -->
+  <!-- Replace the src path below with your actual Audio 2 file -->
+  <audio id="popupAudio2" src="audio2.mp3"></audio>
+
+  <script>
+    const bgAudio1 = document.getElementById('bgAudio1');
+    const popupAudio2 = document.getElementById('popupAudio2');
+    const partyBtn = document.getElementById('partyBtn');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const closePopup = document.getElementById('closePopup');
+
+    let audio2StopTimer = null;
+    let audio2DelayTimer = null;
+
+    // Attempt to play Audio 1 immediately when window loads.
+    // Note: Modern browsers block autoplay with sound until the user clicks anywhere on the page.
+    window.addEventListener('load', () => {
+      bgAudio1.play().catch(() => {
+        // Fallback: start Audio 1 on the user's very first interaction with the page
+        const startAudio1 = () => {
+          bgAudio1.play();
+          document.removeEventListener('click', startAudio1);
+        };
+        document.addEventListener('click', startAudio1);
+      });
+    });
+
+    // Party button click handler
+    partyBtn.addEventListener('click', () => {
+      // Show the popup
+      popupOverlay.style.display = 'flex';
+
+      // Clear any existing timers if clicked multiple times
+      clearTimeout(audio2DelayTimer);
+      clearTimeout(audio2StopTimer);
+
+      // Pause background audio 1 briefly so audio 2 is clearly audible (optional: remove next line if you want both overlapping)
+      bgAudio1.pause();
+
+      // Wait 1 second after popup opens, then play Audio 2 for 7 seconds
+      audio2DelayTimer = setTimeout(() => {
+        popupAudio2.currentTime = 0;
+        popupAudio2.play();
+
+        // Automatically stop Audio 2 after 7 seconds (7000 ms)
+        audio2StopTimer = setTimeout(() => {
+          popupAudio2.pause();
+          popupAudio2.currentTime = 0;
+          bgAudio1.play(); // Resume background Audio 1
+        }, 7000);
+      }, 1000);
+    });
+
+    // Close popup button
+    closePopup.addEventListener('click', () => {
+      popupOverlay.style.display = 'none';
+    });
+  </script>
+
+</body>
+</html>
